@@ -97,7 +97,7 @@ export const SITE_CONFIG = {
 };
 
 /**
- * REAL CLIENT VIDEOS (located in /public/videos/)
+ * REAL CLIENT VIDEOS (Hosted on Cloudinary for fast global streaming)
  */
 export const VIDEO_PORTFOLIO: VideoItem[] = [
   {
@@ -106,7 +106,7 @@ export const VIDEO_PORTFOLIO: VideoItem[] = [
     category: "Event Film",
     description:
       "Cinematic event coverage and highlight film capturing atmosphere, emotion, key moments, and dynamic energy.",
-    src: "/videos/CUBBES%20DINNER%20HIGHLIGHTS.mp4",
+    src: "https://res.cloudinary.com/ufax9ztr/video/upload/f_auto,q_auto/v1797435886/CUBBES_DINNER_HIGHLIGHTS_1.mp4",
     poster: "/images/untitled-0849.jpg",
     duration: "HIGHLIGHT REEL",
     resolution: "4K UHD",
@@ -133,9 +133,9 @@ export const VIDEO_PORTFOLIO: VideoItem[] = [
     category: "Fitness Production",
     description:
       "High-energy fitness video production featuring dynamic camera angles, beat-synced pacing, crisp audio, and bold motivational cuts.",
-    src: "/videos/Full%20Body%20Workout%20Final.mp4",
+    src: "https://res.cloudinary.com/ufax9ztr/video/upload/f_auto,q_auto/v1797434239/Full_Body_Workout_Final.mp4",
     poster:
-      "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80",
+      "https://res.cloudinary.com/ufax9ztr/video/upload/f_auto,q_auto/v1797434239/Full_Body_Workout_Final.jpg",
     duration: "FITNESS REEL",
     resolution: "4K UHD",
     fps: "60 FPS",
@@ -143,13 +143,13 @@ export const VIDEO_PORTFOLIO: VideoItem[] = [
   },
   {
     id: "uncover-school-outreach",
-    title: "Uncover — School Outreach",
+    title: "Uncover (School Outreach)",
     category: "Documentary",
     description:
       "Documentary storytelling weaving authentic interviews, B-roll, and community impact into an unforgettable visual narrative.",
-    src: "/videos/UNCOVER%20(SCHOOL%20OUTREACH).mp4",
+    src: "https://res.cloudinary.com/ufax9ztr/video/upload/f_auto,q_auto/v1797434887/UNCOVER_SCHOOL_OUTREACH.mp4",
     poster:
-      "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=80",
+      "https://res.cloudinary.com/ufax9ztr/video/upload/f_auto,q_auto/v1797434887/UNCOVER_SCHOOL_OUTREACH.jpg",
     duration: "DOCUMENTARY",
     resolution: "4K UHD",
     fps: "24 FPS",
