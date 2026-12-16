@@ -120,7 +120,7 @@ export const VIDEO_PORTFOLIO: VideoItem[] = [
     category: "Wedding & Event",
     description:
       "Emotional wedding and celebration film crafted with cinematic color grading, intimate storytelling, and seamless sound mixing.",
-    src: "/videos/Mary%20%26%20Joseph.mp4",
+    src: "https://res.cloudinary.com/ufax9ztr/video/upload/f_auto,q_auto/v1797438238/Mary_Joseph_1_1_1.mp4",
     poster: "/images/untitled-0515.jpg",
     duration: "FEATURE FILM",
     resolution: "4K UHD",
