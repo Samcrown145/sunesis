@@ -121,7 +121,8 @@ export const VIDEO_PORTFOLIO: VideoItem[] = [
     description:
       "Emotional wedding and celebration film crafted with cinematic color grading, intimate storytelling, and seamless sound mixing.",
     src: "https://res.cloudinary.com/ufax9ztr/video/upload/f_auto,q_auto/v1797438238/Mary_Joseph_1_1_1.mp4",
-    poster: "/images/untitled-0515.jpg",
+    poster:
+      "https://res.cloudinary.com/ufax9ztr/video/upload/so_5,f_auto,q_auto/v1797438238/Mary_Joseph_1_1_1.jpg",
     duration: "FEATURE FILM",
     resolution: "4K UHD",
     fps: "24 FPS",
