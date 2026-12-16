@@ -1,26 +1,105 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FAF8F5;
+  --background-alt: #F3EFE8;
+  --surface: #FFFFFF;
+  --surface-elevated: #F5F2EC;
+  --foreground: #121212;
+  --muted: #52525B;
+  --accent: #E5A93C;
+  --accent-text: #B47814;
+  --accent-soft: rgba(229, 169, 60, 0.14);
+  --border: rgba(18, 18, 18, 0.09);
+  --scrollbar-track: #F3EFE8;
+  --scrollbar-thumb: #D4CFC4;
+}
+
+.dark {
+  --background: #0A0A0A;
+  --background-alt: #0C0C0C;
+  --surface: #141414;
+  --surface-elevated: #1B1B1B;
+  --foreground: #F5F5F5;
+  --muted: #A1A1AA;
+  --accent: #E5A93C;
+  --accent-text: #E5A93C;
+  --accent-soft: rgba(229, 169, 60, 0.14);
+  --border: rgba(255, 255, 255, 0.08);
+  --scrollbar-track: #0A0A0A;
+  --scrollbar-thumb: #27272A;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --font-display: var(--font-syne);
+  --font-sans: var(--font-jakarta);
+  --font-mono: var(--font-jetbrains);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--background);
+  color: var(--foreground);
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.font-display {
+  font-family: var(--font-syne), system-ui, sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Subtle analog film grain overlay */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.018;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.dark .film-grain {
+  opacity: 0.032;
+}
+
+/* Custom studio scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E5A93C;
+}
+
+::selection {
+  background: rgba(229, 169, 60, 0.28);
+  color: var(--foreground);
 }
