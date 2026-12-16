@@ -67,7 +67,9 @@ function VideoCard({ video, idx, onSelect }: VideoCardProps) {
           alt={video.title}
           fill
           sizes="(max-width: 768px) 100vw, 50vw"
-          className={`object-cover transition-all duration-700 ease-out group-hover:scale-105 brightness-[0.78] group-hover:brightness-[0.65] ${
+          className={`object-cover ${
+            video.posterFocalClass ?? "object-center"
+          } transition-all duration-700 ease-out group-hover:scale-105 brightness-[0.78] group-hover:brightness-[0.65] ${
             isPlaying ? "opacity-0" : "opacity-100"
           }`}
         />

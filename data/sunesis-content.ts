@@ -22,6 +22,8 @@ export interface VideoItem {
   src: string;
   /** Poster image shown before playback so initial page load stays fast */
   poster: string;
+  /** Optional CSS object-position class to frame faces/subjects cleanly in 16:9 */
+  posterFocalClass?: string;
   duration: string;
   resolution: string;
   fps: string;
@@ -121,8 +123,8 @@ export const VIDEO_PORTFOLIO: VideoItem[] = [
     description:
       "Emotional wedding and celebration film crafted with cinematic color grading, intimate storytelling, and seamless sound mixing.",
     src: "https://res.cloudinary.com/ufax9ztr/video/upload/f_auto,q_auto/v1797438238/Mary_Joseph_1_1_1.mp4",
-    poster:
-      "https://res.cloudinary.com/ufax9ztr/video/upload/so_5,f_auto,q_auto/v1797438238/Mary_Joseph_1_1_1.jpg",
+    poster: "/images/untitled-8091.jpg",
+    posterFocalClass: "object-[50%_15%]",
     duration: "FEATURE FILM",
     resolution: "4K UHD",
     fps: "24 FPS",
