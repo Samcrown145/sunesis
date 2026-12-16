@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import {
@@ -22,6 +22,121 @@ import { ViewfinderBrackets } from "./ViewfinderBrackets";
 type FilterTab = "All" | "Photography" | "Video Editing";
 
 const FILTER_TABS: FilterTab[] = ["All", "Video Editing", "Photography"];
+
+interface VideoCardProps {
+  video: VideoItem;
+  idx: number;
+  onSelect: (video: VideoItem) => void;
+}
+
+function VideoCard({ video, idx, onSelect }: VideoCardProps) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  const handleMouseEnter = () => {
+    const el = videoRef.current;
+    if (!el) return;
+    el.play()
+      .then(() => setIsPlaying(true))
+      .catch(() => {
+        // Ignore autoplay interruption
+      });
+  };
+
+  const handleMouseLeave = () => {
+    const el = videoRef.current;
+    if (!el) return;
+    el.pause();
+    setIsPlaying(false);
+  };
+
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.5, delay: idx * 0.08 }}
+      onClick={() => onSelect(video)}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      className="group relative cursor-pointer overflow-hidden rounded-2xl border border-black/[0.08] bg-white shadow-sm dark:border-white/[0.08] dark:bg-[#141414] dark:shadow-none transition-colors duration-300 hover:border-[#B47814]/60 dark:hover:border-[#E5A93C]/50"
+    >
+      <div className="relative aspect-video w-full overflow-hidden bg-black">
+        <Image
+          src={video.poster}
+          alt={video.title}
+          fill
+          sizes="(max-width: 768px) 100vw, 50vw"
+          className={`object-cover transition-all duration-700 ease-out group-hover:scale-105 brightness-[0.78] group-hover:brightness-[0.65] ${
+            isPlaying ? "opacity-0" : "opacity-100"
+          }`}
+        />
+
+        {/* Hover Live Video Preview (muted) */}
+        <video
+          ref={videoRef}
+          src={video.src}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${
+            isPlaying ? "opacity-100" : "opacity-0 pointer-events-none"
+          }`}
+        />
+
+        <ViewfinderBrackets />
+
+        {/* Top Badges */}
+        <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between">
+          <span className="rounded-full border border-white/15 bg-black/65 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#F5F5F5] backdrop-blur-md">
+            {video.category}
+          </span>
+          <span className="rounded-full bg-[#E5A93C]/90 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#0A0A0A]">
+            {isPlaying ? "PREVIEWING" : video.duration}
+          </span>
+        </div>
+
+        {/* Center Play Trigger */}
+        <div className="absolute inset-0 z-20 flex items-center justify-center">
+          <div
+            className={`flex h-16 w-16 items-center justify-center rounded-full border border-white/25 bg-black/55 text-[#F5F5F5] backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:border-[#E5A93C] group-hover:bg-[#E5A93C] group-hover:text-[#0A0A0A] ${
+              isPlaying ? "opacity-80 scale-95" : "opacity-100"
+            }`}
+          >
+            <Play className="h-6 w-6 fill-current ml-1" />
+          </div>
+        </div>
+
+        {/* Bottom Gradient */}
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/60 via-black/20 to-transparent dark:from-[#141414] dark:via-[#141414]/40 dark:to-transparent" />
+      </div>
+
+      {/* Card Metadata */}
+      <div className="p-6">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <h3 className="font-display text-xl font-bold text-[#121212] dark:text-[#F5F5F5] group-hover:text-[#B47814] dark:group-hover:text-[#E5A93C] transition-colors">
+              {video.title}
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
+              {video.description}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-5 flex items-center justify-between border-t border-black/[0.07] dark:border-white/[0.06] pt-4 font-mono text-[11px] text-[#52525B] dark:text-[#A1A1AA]">
+          <span>
+            {video.resolution} · {video.fps}
+          </span>
+          <span className="text-[#B47814] dark:text-[#E5A93C] group-hover:translate-x-1 transition-transform">
+            PLAY FILM →
+          </span>
+        </div>
+      </div>
+    </motion.article>
+  );
+}
 
 interface PortfolioSectionProps {
   onSelectVideo: (video: VideoItem) => void;
@@ -110,70 +225,12 @@ export function PortfolioSection({
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {VIDEO_PORTFOLIO.map((video, idx) => (
-                <motion.article
+                <VideoCard
                   key={video.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ duration: 0.5, delay: idx * 0.08 }}
-                  onClick={() => onSelectVideo(video)}
-                  className="group relative cursor-pointer overflow-hidden rounded-2xl border border-black/[0.08] bg-white shadow-sm dark:border-white/[0.08] dark:bg-[#141414] dark:shadow-none transition-colors duration-300 hover:border-[#B47814]/60 dark:hover:border-[#E5A93C]/50"
-                >
-                  <div className="relative aspect-video w-full overflow-hidden bg-black">
-                    <Image
-                      src={video.poster}
-                      alt={video.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 brightness-[0.78] group-hover:brightness-[0.65]"
-                    />
-
-                    <ViewfinderBrackets />
-
-                    {/* Top Badges */}
-                    <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between">
-                      <span className="rounded-full border border-white/15 bg-black/65 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#F5F5F5] backdrop-blur-md">
-                        {video.category}
-                      </span>
-                      <span className="rounded-full bg-[#E5A93C]/90 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#0A0A0A]">
-                        {video.duration}
-                      </span>
-                    </div>
-
-                    {/* Center Play Trigger */}
-                    <div className="absolute inset-0 z-20 flex items-center justify-center">
-                      <div className="flex h-16 w-16 items-center justify-center rounded-full border border-white/25 bg-black/55 text-[#F5F5F5] backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:border-[#E5A93C] group-hover:bg-[#E5A93C] group-hover:text-[#0A0A0A]">
-                        <Play className="h-6 w-6 fill-current ml-1" />
-                      </div>
-                    </div>
-
-                    {/* Bottom Gradient */}
-                    <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/60 via-black/20 to-transparent dark:from-[#141414] dark:via-[#141414]/40 dark:to-transparent" />
-                  </div>
-
-                  {/* Card Metadata */}
-                  <div className="p-6">
-                    <div className="flex items-start justify-between gap-4">
-                      <div>
-                        <h3 className="font-display text-xl font-bold text-[#121212] dark:text-[#F5F5F5] group-hover:text-[#B47814] dark:group-hover:text-[#E5A93C] transition-colors">
-                          {video.title}
-                        </h3>
-                        <p className="mt-2 text-sm leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
-                          {video.description}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="mt-5 flex items-center justify-between border-t border-black/[0.07] dark:border-white/[0.06] pt-4 font-mono text-[11px] text-[#52525B] dark:text-[#A1A1AA]">
-                      <span>
-                        {video.resolution} · {video.fps}
-                      </span>
-                      <span className="text-[#B47814] dark:text-[#E5A93C] group-hover:translate-x-1 transition-transform">
-                        PLAY FILM →
-                      </span>
-                    </div>
-                  </div>
-                </motion.article>
+                  video={video}
+                  idx={idx}
+                  onSelect={onSelectVideo}
+                />
               ))}
             </div>
           </div>

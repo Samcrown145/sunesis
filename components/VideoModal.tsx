@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, Film } from "lucide-react";
 import type { VideoItem } from "@/data/sunesis-content";
@@ -18,6 +18,15 @@ export function VideoModal({
   onSelectVideo,
   onClose,
 }: VideoModalProps) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    if (!video || !videoRef.current) return;
+    videoRef.current.play().catch(() => {
+      // Browser may block unmuted autoplay; native controls remain available
+    });
+  }, [video]);
+
   useEffect(() => {
     if (!video) return;
     const handleKey = (e: KeyboardEvent) => {
@@ -79,13 +88,14 @@ export function VideoModal({
             {/* Video Player */}
             <div className="relative aspect-video w-full bg-black">
               <video
+                ref={videoRef}
                 key={video.id}
                 src={video.src}
                 poster={video.poster}
                 controls
                 autoPlay
                 playsInline
-                preload="metadata"
+                preload="auto"
                 className="h-full w-full object-contain"
               />
             </div>
