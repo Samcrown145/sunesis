@@ -176,9 +176,9 @@ export function ContactSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="lg:col-span-7"
+            className="min-w-0 lg:col-span-7"
           >
-            <div className="rounded-2xl border border-black/[0.08] bg-white shadow-sm dark:border-white/[0.08] dark:bg-[#141414] dark:shadow-none p-7 sm:p-9">
+            <div className="overflow-hidden rounded-2xl border border-black/[0.08] bg-white shadow-sm dark:border-white/[0.08] dark:bg-[#141414] dark:shadow-none p-6 sm:p-9">
               {submitted ? (
                 <div className="py-10 text-center">
                   <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#E5A93C]/15 text-[#B47814] dark:text-[#E5A93C]">
@@ -222,7 +222,7 @@ export function ContactSection() {
                   </div>
 
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                    <div>
+                    <div className="min-w-0">
                       <label
                         htmlFor="contact-name"
                         className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[#52525B] dark:text-[#A1A1AA]"
@@ -236,11 +236,11 @@ export function ContactSection() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="e.g. Tunde Adeyemi"
-                        className="mt-2 w-full rounded-xl border border-black/12 bg-[#FAF8F5] px-4 py-3 text-sm text-[#121212] placeholder:text-[#A1A1AA] focus:border-[#B47814] focus:outline-none dark:border-white/10 dark:bg-[#0A0A0A] dark:text-[#F5F5F5] dark:placeholder:text-[#52525B] dark:focus:border-[#E5A93C]"
+                        className="mt-2 block w-full max-w-full min-w-0 box-border rounded-xl border border-black/12 bg-[#FAF8F5] px-4 py-3 text-base sm:text-sm text-[#121212] placeholder:text-[#A1A1AA] focus:border-[#B47814] focus:outline-none dark:border-white/10 dark:bg-[#0A0A0A] dark:text-[#F5F5F5] dark:placeholder:text-[#52525B] dark:focus:border-[#E5A93C]"
                       />
                     </div>
 
-                    <div>
+                    <div className="min-w-0">
                       <label
                         htmlFor="contact-email"
                         className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[#52525B] dark:text-[#A1A1AA]"
@@ -254,12 +254,12 @@ export function ContactSection() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@brand.com"
-                        className="mt-2 w-full rounded-xl border border-black/12 bg-[#FAF8F5] px-4 py-3 text-sm text-[#121212] placeholder:text-[#A1A1AA] focus:border-[#B47814] focus:outline-none dark:border-white/10 dark:bg-[#0A0A0A] dark:text-[#F5F5F5] dark:placeholder:text-[#52525B] dark:focus:border-[#E5A93C]"
+                        className="mt-2 block w-full max-w-full min-w-0 box-border rounded-xl border border-black/12 bg-[#FAF8F5] px-4 py-3 text-base sm:text-sm text-[#121212] placeholder:text-[#A1A1AA] focus:border-[#B47814] focus:outline-none dark:border-white/10 dark:bg-[#0A0A0A] dark:text-[#F5F5F5] dark:placeholder:text-[#52525B] dark:focus:border-[#E5A93C]"
                       />
                     </div>
                   </div>
 
-                  <div>
+                  <div className="min-w-0">
                     <label
                       htmlFor="contact-service"
                       className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[#52525B] dark:text-[#A1A1AA]"
@@ -270,7 +270,7 @@ export function ContactSection() {
                       id="contact-service"
                       value={service}
                       onChange={(e) => setService(e.target.value)}
-                      className="mt-2 w-full rounded-xl border border-black/12 bg-[#FAF8F5] px-4 py-3 text-sm text-[#121212] focus:border-[#B47814] focus:outline-none dark:border-white/10 dark:bg-[#0A0A0A] dark:text-[#F5F5F5] dark:focus:border-[#E5A93C]"
+                      className="mt-2 block w-full max-w-full min-w-0 box-border truncate rounded-xl border border-black/12 bg-[#FAF8F5] px-4 py-3 text-base sm:text-sm text-[#121212] focus:border-[#B47814] focus:outline-none dark:border-white/10 dark:bg-[#0A0A0A] dark:text-[#F5F5F5] dark:focus:border-[#E5A93C]"
                     >
                       {SERVICE_OPTIONS.map((opt) => (
                         <option key={opt} value={opt} className="bg-white dark:bg-[#0A0A0A]">
@@ -280,7 +280,7 @@ export function ContactSection() {
                     </select>
                   </div>
 
-                  <div>
+                  <div className="min-w-0">
                     <label
                       htmlFor="contact-message"
                       className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[#52525B] dark:text-[#A1A1AA]"
@@ -294,7 +294,7 @@ export function ContactSection() {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Share your shoot date, event type, footage link, or campaign goals..."
-                      className="mt-2 w-full rounded-xl border border-black/12 bg-[#FAF8F5] px-4 py-3 text-sm text-[#121212] placeholder:text-[#A1A1AA] focus:border-[#B47814] focus:outline-none dark:border-white/10 dark:bg-[#0A0A0A] dark:text-[#F5F5F5] dark:placeholder:text-[#52525B] dark:focus:border-[#E5A93C] resize-none"
+                      className="mt-2 block h-32 max-h-32 w-full max-w-full min-w-0 box-border overflow-y-auto break-words rounded-xl border border-black/12 bg-[#FAF8F5] px-4 py-3 text-base sm:text-sm text-[#121212] placeholder:text-[#A1A1AA] focus:border-[#B47814] focus:outline-none dark:border-white/10 dark:bg-[#0A0A0A] dark:text-[#F5F5F5] dark:placeholder:text-[#52525B] dark:focus:border-[#E5A93C] resize-none"
                     />
                   </div>
 

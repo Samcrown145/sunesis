@@ -17,7 +17,7 @@ export interface PhotoItem {
 export interface VideoItem {
   id: string;
   title: string;
-  category: "Event Film" | "Fitness Production" | "Wedding & Event" | "Documentary";
+  category: "Event Film" | "Fitness Production" | "Wedding & Event" | "Religious Events";
   description: string;
   src: string;
   /** Poster image shown before playback so initial page load stays fast */
@@ -147,13 +147,13 @@ export const VIDEO_PORTFOLIO: VideoItem[] = [
   {
     id: "uncover-school-outreach",
     title: "Uncover (School Outreach)",
-    category: "Documentary",
+    category: "Religious Events",
     description:
-      "Documentary storytelling weaving authentic interviews, B-roll, and community impact into an unforgettable visual narrative.",
+      "Religious event and outreach coverage weaving authentic moments, community impact, and powerful visual storytelling.",
     src: "https://res.cloudinary.com/ufax9ztr/video/upload/f_auto,q_auto/v1797434887/UNCOVER_SCHOOL_OUTREACH.mp4",
     poster:
       "https://res.cloudinary.com/ufax9ztr/video/upload/f_auto,q_auto/v1797434887/UNCOVER_SCHOOL_OUTREACH.jpg",
-    duration: "DOCUMENTARY",
+    duration: "RELIGIOUS EVENTS",
     resolution: "4K UHD",
     fps: "24 FPS",
     year: "2025",
@@ -186,11 +186,11 @@ export const PHOTO_PORTFOLIO: PhotoItem[] = [
   },
   {
     id: "photo-groom-portrait",
-    title: "Agbada & Shades — Groom Portrait",
+    title: "Champagne Elegance — Traditional Couple",
     category: "Portrait",
     aspect: "tall",
-    src: "/images/_MG_0295.jpg",
-    alt: "Editorial portrait of groom in traditional agbada adjusting sunglasses by Sunesis Media",
+    src: "/images/traditional-couple-champagne.jpg",
+    alt: "Traditional wedding couple portrait in champagne gold attire by Sunesis Media",
     focalClass: "object-top",
     meta: { camera: "CANON EOS", lens: "85MM F/1.8", year: "2025" },
   },
@@ -239,8 +239,8 @@ export const PHOTO_PORTFOLIO: PhotoItem[] = [
     title: "Confidence & Class — Studio Portrait",
     category: "Portrait",
     aspect: "tall",
-    src: "/images/untitled-1012.jpg",
-    alt: "Personal branding studio portrait photography by Sunesis Media",
+    src: "/images/studio-portrait-couple.jpg",
+    alt: "Traditional couple studio portrait in gold and crimson attire by Sunesis Media",
     focalClass: "object-top",
     meta: { camera: "CANON EOS", lens: "50MM F/1.8", year: "2025" },
   },
