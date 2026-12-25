@@ -109,7 +109,7 @@ export function Hero({ onWatchReel }: HeroProps) {
           <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-[#141414]/70 px-4 py-1.5 backdrop-blur-md">
             <Film className="h-3.5 w-3.5 text-[#E5A93C]" />
             <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#F5F5F5]">
-              Photography · Video Production · Video Editing
+              Sunesis Media · Photography · Video Production · Editing
             </span>
           </div>
 

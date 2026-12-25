@@ -53,11 +53,17 @@ export interface ServicePillar {
   };
 }
 
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
 /**
  * CLIENT CONTACT & EXTERNAL LINKS
  * Update `whatsappNumber`, `email`, and `location` below with your final studio details.
  */
 export const SITE_CONFIG = {
+  siteUrl: "https://sunesismedia.org",
   brandName: "Sunesis Media",
   tagline: "We Tell Stories That People Remember.",
   heroSubtitle:
@@ -484,3 +490,39 @@ export const ABOUT_CONTENT = {
     { value: "360°", label: "Shoot to Final Edit" },
   ],
 };
+
+/**
+ * FREQUENTLY ASKED QUESTIONS (Structured for Visitors, Google Search & AI Overviews)
+ */
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    question: "What is Sunesis Media?",
+    answer:
+      "Sunesis Media is a full-service photography, 4K video production, video editing, and multilingual subtitling studio based in Lagos, Nigeria and serving clients worldwide. Founded by creative director Emma Sunesis, the studio helps brands, businesses, creators, and individuals capture moments and craft visual stories that connect and convert.",
+  },
+  {
+    question: "What services does Sunesis Media offer?",
+    answer:
+      "Sunesis Media specializes in four core disciplines: Photography (portraits, product, weddings, corporate events, and fitness), 4K Video Production (brand profiles, event highlight films, commercial ads, and fitness videos), Video Editing & Post-Production (wedding films, YouTube, Reels, TikTok, documentaries, and podcasts), and Subtitling & Captioning (burnt-in captions and SRT/VTT files).",
+  },
+  {
+    question: "Where is Sunesis Media located, and do you work with international clients?",
+    answer:
+      "Sunesis Media is based in Lagos, Nigeria for on-location photography and 4K video shoots, and works remotely with clients worldwide for video editing, color grading, sound mixing, and multilingual subtitling.",
+  },
+  {
+    question: "How does Sunesis Media’s remote video editing process work?",
+    answer:
+      "Clients upload their raw footage via Google Drive or WeTransfer, share their creative vision, preferred pacing, music mood, and deadline, and Sunesis Media edits, color-grades, and delivers polished, publication-ready 4K videos with revisions included.",
+  },
+  {
+    question: "Which languages does Sunesis Media support for video subtitling?",
+    answer:
+      "Sunesis Media produces accurate burnt-in open captions and SEO-ready SRT/VTT subtitle files in English, French, Spanish, Yoruba, Igbo, and Hausa for social media, YouTube, corporate training, and documentaries.",
+  },
+  {
+    question: "How can I contact or book Sunesis Media?",
+    answer:
+      "You can book a free consultation through the inquiry form on sunesismedia.org, call or message Sunesis Media directly on WhatsApp at +234 815 542 5441, or email emmasunesis2025@gmail.com. You can also connect with Sunesis Media on Instagram (@emmasunesis2025), watch 4K films on YouTube (@EmmaSunesis), and browse full photo galleries on Pixieset.",
+  },
+];

@@ -11,6 +11,7 @@ import { Hero } from "./Hero";
 import { PortfolioSection } from "./PortfolioSection";
 import { ServicesSection } from "./ServicesSection";
 import { AboutSection } from "./AboutSection";
+import { FaqSection } from "./FaqSection";
 import { ContactSection } from "./ContactSection";
 import { Footer } from "./Footer";
 import { VideoModal } from "./VideoModal";
@@ -36,6 +37,7 @@ export function PortfolioPageClient() {
         />
         <ServicesSection />
         <AboutSection />
+        <FaqSection />
         <ContactSection />
       </main>
 

@@ -1,5 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Syne, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import {
+  FAQ_ITEMS,
+  SERVICE_PILLARS,
+  SITE_CONFIG,
+  VIDEO_PORTFOLIO,
+} from "@/data/sunesis-content";
 import "./globals.css";
 
 const syne = Syne({
@@ -23,7 +29,7 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const SITE_URL = "https://sunesismedia.com";
+const SITE_URL = SITE_CONFIG.siteUrl;
 
 export const viewport: Viewport = {
   themeColor: "#0A0A0A",
@@ -40,7 +46,9 @@ export const metadata: Metadata = {
   description:
     "Sunesis Media is a full-service photography, 4K video production, video editing, and multilingual subtitling studio. We tell stories that people remember — from portraits, products, events, and fitness shoots to commercial films and social reels.",
   keywords: [
+    "Sunesis",
     "Sunesis Media",
+    "Emma Sunesis",
     "Photography Studio",
     "Video Production Company",
     "Video Editor",
@@ -55,12 +63,15 @@ export const metadata: Metadata = {
     "Lagos Photographer",
     "Nigeria Video Production",
   ],
-  authors: [{ name: "Sunesis Media" }],
+  authors: [{ name: "Sunesis Media", url: SITE_URL }],
   creator: "Sunesis Media",
   publisher: "Sunesis Media",
   alternates: {
-    canonical: "/",
+    canonical: SITE_URL,
   },
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -71,10 +82,10 @@ export const metadata: Metadata = {
       "Full-service photography, 4K video production, post-production editing, and subtitling for brands, creators, events, and individuals.",
     images: [
       {
-        url: "/images/sunesis-logo.png",
+        url: "/images/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Sunesis Media — Photography & Video Production",
+        alt: "Sunesis Media — Photography & Video Production Studio",
       },
     ],
   },
@@ -83,7 +94,7 @@ export const metadata: Metadata = {
     title: "Sunesis Media | Photography & Video Production Studio",
     description:
       "Quality Visuals. Powerful Storytelling. On-time Delivery. Full-service photography, video production, editing, and subtitling.",
-    images: ["/images/sunesis-logo.png"],
+    images: ["/images/og-image.png"],
   },
   robots: {
     index: true,
@@ -102,23 +113,80 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: "Sunesis Media",
+      alternateName: ["Sunesis", "Sunesis Media Studio"],
+      description: SITE_CONFIG.heroSubtitle,
+      inLanguage: "en",
+      publisher: {
+        "@id": `${SITE_URL}/#organization`,
+      },
+    },
+    {
       "@type": "ProfessionalService",
       "@id": `${SITE_URL}/#organization`,
       name: "Sunesis Media",
+      alternateName: "Sunesis",
       url: SITE_URL,
-      logo: `${SITE_URL}/images/sunesis-logo.png`,
-      image: `${SITE_URL}/images/sunesis-logo.png`,
-      description:
-        "Sunesis Media is a full-service video and photography production company helping brands, businesses, creators, and individuals capture moments and tell powerful stories.",
-      slogan: "We Tell Stories That People Remember.",
-      email: "emmasunesis2025@gmail.com",
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/icon.png`,
+        width: 192,
+        height: 192,
+      },
+      image: `${SITE_URL}/images/og-image.png`,
+      description: SITE_CONFIG.heroSubtitle,
+      slogan: SITE_CONFIG.tagline,
+      email: SITE_CONFIG.email,
       telephone: "+2348155425441",
       priceRange: "$$",
-      areaServed: ["Nigeria", "Worldwide (Remote Editing & Subtitling)"],
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Lagos",
+        addressRegion: "Lagos",
+        addressCountry: "NG",
+      },
+      areaServed: [
+        { "@type": "City", name: "Lagos" },
+        { "@type": "Country", name: "Nigeria" },
+        "Worldwide",
+      ],
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          telephone: "+2348155425441",
+          email: SITE_CONFIG.email,
+          url: `https://wa.me/${SITE_CONFIG.whatsappNumber}`,
+          contactType: "customer service",
+          areaServed: ["NG", "Worldwide"],
+          availableLanguage: [
+            "English",
+            "French",
+            "Spanish",
+            "Yoruba",
+            "Igbo",
+            "Hausa",
+          ],
+        },
+        {
+          "@type": "ContactPoint",
+          telephone: "+2348155425441",
+          url: `https://wa.me/${SITE_CONFIG.whatsappNumber}`,
+          contactType: "bookings",
+          description: "Direct WhatsApp booking and consultation line",
+          availableLanguage: ["English", "Yoruba", "Igbo", "Hausa"],
+        },
+      ],
+      founder: {
+        "@id": `${SITE_URL}/#founder`,
+      },
       sameAs: [
         "https://www.instagram.com/emmasunesis2025/",
         "https://www.youtube.com/@EmmaSunesis",
         "https://engracedcityalc2026.pixieset.com/websitepictures/",
+        `https://wa.me/${SITE_CONFIG.whatsappNumber}`,
       ],
       serviceType: [
         "Portrait Photography",
@@ -129,18 +197,43 @@ const jsonLd = {
         "Video Editing",
         "Subtitling & Captioning",
       ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Sunesis Media Production Services",
+        itemListElement: SERVICE_PILLARS.map((pillar) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: pillar.title,
+            description: pillar.summary,
+          },
+        })),
+      },
     },
     {
       "@type": "Person",
       "@id": `${SITE_URL}/#founder`,
       name: "Emma Sunesis",
-      jobTitle: "Creative Director, Photographer & Video Editor",
+      jobTitle: "Founder, Creative Director, Photographer & Video Editor",
+      url: SITE_URL,
+      telephone: "+2348155425441",
+      email: SITE_CONFIG.email,
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: "+2348155425441",
+        email: SITE_CONFIG.email,
+        url: `https://wa.me/${SITE_CONFIG.whatsappNumber}`,
+        contactType: "bookings",
+        availableLanguage: ["English", "Yoruba", "Igbo", "Hausa"],
+      },
       worksFor: {
         "@id": `${SITE_URL}/#organization`,
       },
       sameAs: [
         "https://www.instagram.com/emmasunesis2025/",
         "https://www.youtube.com/@EmmaSunesis",
+        "https://engracedcityalc2026.pixieset.com/websitepictures/",
+        `https://wa.me/${SITE_CONFIG.whatsappNumber}`,
       ],
       knowsAbout: [
         "Photography",
@@ -149,6 +242,32 @@ const jsonLd = {
         "Color Grading",
         "Multilingual Subtitling",
       ],
+    },
+    ...VIDEO_PORTFOLIO.map((video) => ({
+      "@type": "VideoObject",
+      "@id": `${SITE_URL}/#video-${video.id}`,
+      name: `${video.title} — Sunesis Media`,
+      description: video.description,
+      thumbnailUrl: video.poster.startsWith("http")
+        ? video.poster
+        : `${SITE_URL}${video.poster}`,
+      contentUrl: video.src,
+      uploadDate: `${video.year}-01-01T00:00:00Z`,
+      publisher: {
+        "@id": `${SITE_URL}/#organization`,
+      },
+    })),
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}/#faq`,
+      mainEntity: FAQ_ITEMS.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
     },
   ],
 };
